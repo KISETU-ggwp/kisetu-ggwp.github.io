@@ -141,6 +141,10 @@
       reset() {
         pulses = [];
       },
+      // Fire several pulses at once (used by the console command kofuna.pulse()).
+      burst(amount) {
+        for (let i = 0; i < amount; i++) spawn(lastSpawn);
+      },
       step(now, delta, pos) {
         if (now - lastSpawn > options.every && pulses.length < options.max) spawn(now);
         pulses = pulses.filter(pulse => {
@@ -184,6 +188,8 @@
     let radius = 0;
     let centerX = 0;
     let centerY = 0;
+    let angle = 0;              // accumulated, so the speed can change without a jump
+    let speed = 1;
 
     const walker = createWalker({
       max: 14, every: 260, hopMs: 420, hops: [3, 7],
@@ -254,9 +260,19 @@
         centerY = view.height * 0.56;
       },
       frame(now, delta) {
-        project(view.still ? 0.6 : now * SPIN);
+        angle += delta * SPIN * speed;
+        project(view.still ? 0.6 : angle);
         drawGraph(pos, count, links, { lineWidth: 0.7, line: [0.06, 0.32], point: [0.25, 0.9], size: [0.6, 1.5] });
         if (!view.still) walker.step(now, delta, pos);
+      },
+      // Console commands (js/console.js): kofuna.spin(n) and kofuna.pulse().
+      controls: {
+        spin(multiplier) {
+          speed = multiplier;
+        },
+        pulse() {
+          if (count) walker.burst(40);
+        }
       }
     };
   }
@@ -580,6 +596,13 @@
   const name = Object.prototype.hasOwnProperty.call(SCENES, canvas.dataset.scene) ? canvas.dataset.scene : 'globe';
   const scene = SCENES[name]();
   view.intensity = INTENSITY[name];
+
+  // Read by js/console.js. isStill() tells the commands that motion is turned off.
+  window.portfolioBg = {
+    scene: name,
+    controls: scene.controls || null,
+    isStill: () => motion.matches
+  };
 
   let frame = 0;
   let previous = 0;
