@@ -409,6 +409,14 @@ window.portfolioTranslations = {
     "ja": "船山滉介のプロフィール動画",
     "en": "Profile video of Kosuke Funayama"
   },
+  "profile.videoPause": {
+    "ja": "動画を一時停止",
+    "en": "Pause video"
+  },
+  "profile.videoPlay": {
+    "ja": "動画を再生",
+    "en": "Play video"
+  },
   "profile.image": {
     "ja": "船山滉介のプロフィール画像",
     "en": "Profile photo of Kosuke Funayama"
