@@ -40,7 +40,7 @@ jobs:
       - name: Prepare static files
         run: |
           mkdir -p _site
-          cp index.html robots.txt _site/
+          cp index.html robots.txt favicon.ico _site/
           touch _site/.nojekyll
           cp -R css image js page _site/
           # Only the subset WOFF2 fonts are published, not the source TTF/OTF files.
