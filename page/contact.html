@@ -30,7 +30,8 @@
   <script src="../js/i18n.js"></script>
 </head>
 
-<body>
+<body class="has-bg">
+  <canvas class="bg-canvas" data-scene="link" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main-content"><span data-i18n="common.skip">本文へ移動</span></a>
   <header>
     <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-controls="primary-nav" aria-expanded="false">
@@ -67,6 +68,7 @@
   </main>
   <script>window.portfolioI18n.init();</script>
   <script src="../js/script.js"></script>
+  <script src="../js/bg.js" defer></script>
 </body>
 
 </html>

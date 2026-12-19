@@ -709,3 +709,32 @@ html[lang="en"] .achievement-item {
     order: -1;
   }
 }
+
+/* ===== ページ背景（js/bg.js） ===== */
+/* Fades in while settling from 1.15x to 1x, like a camera moving closer.
+   The reduced-motion rule above turns these transitions off. */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.15);
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.bg-canvas.is-ready {
+  opacity: 1;
+  transform: none;
+}
+
+.has-bg main {
+  position: relative;
+  z-index: 1;
+}
+
+.has-bg .card {
+  background-color: rgba(16, 16, 16, 0.85);
+}
