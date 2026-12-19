@@ -6,14 +6,19 @@
   const gold = 'color:#ffd700;font-weight:700;';
   const plain = 'color:inherit;font-weight:400;';
   const muted = 'color:#9a9a9a;';
-  const code = 'color:#ffd700;font-family:monospace;';
+  // Name Latin monospace fonts explicitly. The generic "monospace" uses the browser's
+  // fixed-width font setting, which on Japanese systems can be a font that draws "\"
+  // as a yen sign or at another width, and that breaks the logo.
+  const mono = 'font-family:Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;';
+  const code = 'color:#ffd700;' + mono;
 
-  const logo = String.raw`
- _  __ ___  _____ _   _ _   _    _
-| |/ // _ \|  ___| | | | \ | |  / \
-| ' /| | | | |_  | | | |  \| | / _ \
-| . \| |_| |  _| | |_| | |\  |/ ___ \
-|_|\_\\___/|_|    \___/|_| \_/_/   \_\
+  // Drawn with "#" only, so it lines up in any monospace font.
+  const logo = `
+#   #   ###   #####  #   #  #   #   ###
+#  #   #   #  #      #   #  ##  #  #   #
+###    #   #  ####   #   #  # # #  #####
+#  #   #   #  #      #   #  #  ##  #   #
+#   #   ###   #       ###   #   #  #   #
 `;
 
   function say(text, ...styles) {
@@ -88,7 +93,7 @@
 
   window.kofuna = kofuna;
 
-  say('%c' + logo, gold + 'font-family:monospace;line-height:1.1;');
+  say('%c' + logo, gold + mono + 'font-size:12px;line-height:1.15;white-space:pre;');
   say(
     '%cThanks for looking under the hood.%c\n' +
     'Hand-written HTML, CSS and JavaScript: no framework.\n' +
