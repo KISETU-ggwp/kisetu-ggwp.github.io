@@ -29,55 +29,14 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   if (profileVideo) {
-    const videoToggle = document.querySelector('.video-toggle');
+    // With the reduced-motion setting on, keep the poster (first frame) instead of autoplaying.
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // The button label follows the actual playback state, and language switches
-    // re-read its data-i18n key.
-    const syncVideoToggle = function() {
-      if (!videoToggle) return;
-      const label = videoToggle.querySelector('[data-i18n]');
-      const key = profileVideo.paused ? 'profile.videoPlay' : 'profile.videoPause';
-      label.dataset.i18n = key;
-      label.textContent = window.portfolioI18n.text(key);
-    };
-
-    const reveal = function() {
-      profileVideo.classList.remove('is-loading');
-      if (videoToggle) videoToggle.hidden = false;
-      syncVideoToggle();
-    };
-
-    const startPlayback = function() {
-      reveal();
-      // Respect the reduced-motion setting: show the first frame and let the
-      // visitor start playback with the button.
-      if (reduceMotion) return;
+    if (!reduceMotion) {
       const playPromise = profileVideo.play();
-
       if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(syncVideoToggle);
+        playPromise.catch(function() { /* Autoplay blocked: the poster stays visible. */ });
       }
-    };
-
-    profileVideo.addEventListener('play', syncVideoToggle);
-    profileVideo.addEventListener('pause', syncVideoToggle);
-
-    if (videoToggle) {
-      videoToggle.addEventListener('click', function() {
-        if (profileVideo.paused) {
-          profileVideo.play();
-        } else {
-          profileVideo.pause();
-        }
-      });
-    }
-
-    if (profileVideo.readyState >= HTMLMediaElement.HAVE_ENOUGH_DATA) {
-      startPlayback();
-    } else {
-      profileVideo.addEventListener('canplaythrough', startPlayback, { once: true });
-      profileVideo.load();
     }
   }
 });
